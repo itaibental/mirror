@@ -90,9 +90,10 @@ function show(connected) {
 
 function onPhoneMessage(m) {
   if (m.t === 'bye') return end('השיקוף הופסק מהטלפון.');
-  if (m.t === 'status') $('hint').textContent = m.control
-    ? 'קליק = הקשה, גרירה = החלקה, גלגלת = גלילה, מקלדת = הקלדה'
-    : 'צפייה בלבד. כדי לשלוט, הפעילו בטלפון את שירות הנגישות של האפליקציה.';
+  if (m.t === 'status') {
+    document.querySelectorAll('[data-k]').forEach(b => { b.hidden = !m.control; });
+    $('hint').textContent = m.control ? 'קליק = הקשה, גרירה = החלקה, גלגלת = גלילה, מקלדת = הקלדה' : 'צפייה בלבד';
+  }
   if (m.t === 'note') $('hint').textContent = m.s;
 }
 

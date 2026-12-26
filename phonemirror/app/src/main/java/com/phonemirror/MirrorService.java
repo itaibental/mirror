@@ -289,13 +289,6 @@ public class MirrorService extends Service {
                 stopSelf();
                 return;
             }
-            ControlService control = ControlService.instance;
-            if (control == null) {
-                sendStatus();
-                return;
-            }
-            String problem = control.run(m);
-            if (problem != null) send(new JSONObject().put("t", "note").put("s", problem));
         } catch (JSONException ignored) {
             // Malformed command: skip it.
         }
@@ -303,7 +296,7 @@ public class MirrorService extends Service {
 
     private void sendStatus() {
         try {
-            send(new JSONObject().put("t", "status").put("control", ControlService.instance != null));
+            send(new JSONObject().put("t", "status").put("control", false));
         } catch (JSONException ignored) {
         }
     }

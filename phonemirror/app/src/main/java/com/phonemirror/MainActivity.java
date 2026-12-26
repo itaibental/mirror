@@ -6,10 +6,8 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.media.projection.MediaProjectionConfig;
 import android.media.projection.MediaProjectionManager;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -22,7 +20,6 @@ import com.google.zxing.integration.android.IntentResult;
 
 public class MainActivity extends Activity {
     private static final int REQUEST_CAPTURE = 1;
-    private TextView state;
     private String hostId, secret;
 
     @Override
@@ -38,16 +35,12 @@ public class MainActivity extends Activity {
         layout.setFitsSystemWindows(true);
         layout.setPadding(48, 48, 48, 48);
 
-        state = new TextView(this);
+        TextView state = new TextView(this);
+        state.setText("שיקוף לצפייה בלבד");
         state.setTextSize(16);
         state.setGravity(Gravity.CENTER);
         layout.addView(state);
         button(layout, "סריקת QR", v -> scan());
-        button(layout, "הפעלת שליטה מהמחשב (נגישות)",
-                v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
-        button(layout, "פרטי האפליקציה (להגדרות מוגבלות)",
-                v -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        Uri.fromParts("package", getPackageName(), null))));
         button(layout, "הפסקת שיקוף", v -> stopService(new Intent(this, MirrorService.class)));
         setContentView(layout);
 
@@ -61,14 +54,6 @@ public class MainActivity extends Activity {
         b.setText(text);
         b.setOnClickListener(onClick);
         layout.addView(b);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        state.setText(ControlService.instance != null
-                ? "שליטה מהמחשב: פעילה"
-                : "שליטה מהמחשב: כבויה (אפשר לצפות בלבד)");
     }
 
     @Override
@@ -111,7 +96,7 @@ public class MainActivity extends Activity {
         secret = parts[3];
         new AlertDialog.Builder(this)
                 .setTitle("לחבר את המחשב?")
-                .setMessage("מי שמציג את הקוד יראה את כל המסך, ואם השליטה פעילה גם יוכל להפעיל את הטלפון. "
+                .setMessage("מי שמציג את הקוד יראה את כל המסך. "
                         + "המשיכו רק אם הקוד מופיע על המחשב שלכם.")
                 .setNegativeButton("ביטול", null)
                 .setPositiveButton("חיבור", (d, w) -> {

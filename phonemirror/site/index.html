@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>שיקוף טלפון</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="pair">
+  <h1>שיקוף הטלפון למחשב</h1>
+  <canvas id="qr" aria-label="קוד QR לחיבור"></canvas>
+  <p id="status" role="status">מתחבר לשרת התיווך…</p>
+  <ol>
+    <li>פתחו בטלפון את אפליקציית <b>שיקוף טלפון</b>.</li>
+    <li>לחצו <b>סריקת QR</b> וכוונו למסך הזה.</li>
+    <li>אשרו את החיבור ואת שיתוף המסך.</li>
+  </ol>
+  <p><a href="phonemirror.apk" download>הורדת האפליקציה לאנדרואיד (APK)</a></p>
+  <p class="small">הקוד הוא המפתח לחיבור. אל תשתפו צילום שלו.</p>
+</main>
+
+<main id="view" hidden>
+  <video id="video" autoplay playsinline muted tabindex="0" aria-label="מסך הטלפון"></video>
+  <nav>
+    <button data-k="back">חזרה</button>
+    <button data-k="home">בית</button>
+    <button data-k="recents">אפליקציות אחרונות</button>
+    <button data-k="notifications">התראות</button>
+    <button id="full">מסך מלא</button>
+    <button id="stop">ניתוק</button>
+    <p id="hint" role="status"></p>
+  </nav>
+</main>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
